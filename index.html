@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SSS FAMILY NPBACKUP</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ==================== LOGIN PAGE ==================== -->
+  <section id="loginPage" class="login-page">
+    <div class="login-card glass">
+      <div class="login-icon">&#127912;</div>
+      <h1>SSS FAMILY BACKUP</h1>
+      <p>Admin Dashboard</p>
+
+      <div class="input-group">
+        <input type="text" id="username" placeholder="Username" autocomplete="username" />
+      </div>
+      <div class="input-group">
+        <input type="password" id="password" placeholder="Password" autocomplete="current-password" />
+      </div>
+
+      <button onclick="login()" id="loginBtn">
+        <span class="btn-text">Login</span>
+        <span class="btn-loader hidden"></span>
+      </button>
+
+      <small id="loginMessage"></small>
+    </div>
+  </section>
+
+  <!-- ==================== MAIN APP ==================== -->
+  <main id="appPage" class="app hidden">
+
+    <!-- Sidebar -->
+    <aside class="sidebar glass">
+      <div class="sidebar-header">
+        <h2>&#127912; Art Studio</h2>
+      </div>
+      <nav>
+        <button onclick="showSection('dashboard')" class="nav-btn active">
+          <span>&#128202;</span> Dashboard
+        </button>
+        <button onclick="showSection('upload')" class="nav-btn">
+          <span>&#11014;&#65039;</span> Upload
+        </button>
+        <button onclick="showSection('gallery')" class="nav-btn">
+          <span>&#128444;&#65039;</span> Gallery
+        </button>
+        <button onclick="showSection('categories')" class="nav-btn">
+          <span>&#128193;</span> Categories
+        </button>
+        <button onclick="showSection('backup')" class="nav-btn">
+          <span>&#128190;</span> All Backup
+        </button>
+      </nav>
+      <button class="logout" onclick="logout()">
+        <span>&#128682;</span> Logout
+      </button>
+    </aside>
+
+    <!-- Content Area -->
+    <section class="content">
+      <div class="topbar">
+        <div>
+          <h1 id="pageTitle">Dashboard</h1>
+          <p>Manage your family file backup</p>
+        </div>
+      </div>
+
+      <!-- ==================== DASHBOARD SECTION ==================== -->
+      <section id="dashboard" class="page-section">
+        <div class="welcome-banner glass">
+          <h2>Welcome to Amma's Art Studio</h2>
+          <p>Choose a folder, upload family files, and keep every person or group organized.</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card glass">
+            <div class="stat-icon">&#128444;&#65039;</div>
+            <h3>Total Files</h3>
+            <h2 id="totalArtworks">0</h2>
+          </div>
+        </div>
+
+        <div class="recent-section">
+          <h3>Recent Uploads</h3>
+          <div id="recentUploads" class="recent-grid">
+            <p class="loading-text">Loading...</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== UPLOAD SECTION ==================== -->
+      <section id="upload" class="page-section hidden">
+        <div class="upload-card glass">
+          <h2>Upload Files</h2>
+          <p>Choose a category first, then upload images, videos, documents, sheets, PDFs, or any other files.</p>
+
+          <div class="input-group">
+            <label>Category *</label>
+            <div class="inline-control">
+              <select id="categorySelect">
+                <option value="">Select Category</option>
+              </select>
+              <button type="button" onclick="quickCreateCategory()">New</button>
+            </div>
+            <small class="file-hint">Files will be stored inside this category folder.</small>
+          </div>
+
+          <div class="input-group">
+            <label>Title *</label>
+            <input type="text" id="artworkTitle" placeholder="Enter file title" />
+          </div>
+
+          <div class="input-group">
+            <label>Description</label>
+            <textarea id="artworkDescription" rows="3" placeholder="Enter description (optional)"></textarea>
+          </div>
+
+          <div class="input-group">
+            <label>Files *</label>
+            <input type="file" id="fileInput" multiple />
+            <small class="file-hint">Supported: All file types including images, videos, PDFs, Word, and Excel files (Max 100MB each)</small>
+          </div>
+
+          <button onclick="uploadFile()" id="uploadBtn">
+            <span class="btn-text">Upload Files</span>
+            <span class="btn-loader hidden"></span>
+          </button>
+
+          <p id="uploadMessage"></p>
+        </div>
+      </section>
+
+      <!-- ==================== GALLERY SECTION ==================== -->
+      <section id="gallery" class="page-section hidden">
+        <div class="gallery-header">
+          <h2>File Gallery</h2>
+          <button onclick="loadGallery()" class="refresh-btn">&#128260; Refresh</button>
+        </div>
+        <div id="categoryFilters" class="category-filters"></div>
+        <div id="galleryGrid" class="gallery-grid">
+          <p class="loading-text">Loading gallery...</p>
+        </div>
+      </section>
+
+      <!-- ==================== CATEGORY MANAGEMENT SECTION ==================== -->
+      <section id="categories" class="page-section hidden">
+        <div class="category-manager glass">
+          <h2>Manage Categories</h2>
+          <p>Create folders for each person or custom group.</p>
+
+          <div class="inline-control category-create">
+            <input type="text" id="newCategoryName" placeholder="New category name" />
+            <button onclick="createCategory()">Create Category</button>
+          </div>
+
+          <p id="categoryMessage"></p>
+          <div id="categoryList" class="category-list">
+            <p class="loading-text">Loading categories...</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== BACKUP SECTION ==================== -->
+      <section id="backup" class="page-section hidden">
+        <div class="backup-manager glass">
+          <div class="backup-header">
+            <div>
+              <h2>All Backup</h2>
+              <p>Download a ZIP backup for one category, or download one package containing every category ZIP.</p>
+            </div>
+            <button onclick="downloadAllBackups()" id="downloadAllBtn">
+              <span class="btn-text">&#128230; Download All</span>
+              <span class="btn-loader hidden"></span>
+            </button>
+          </div>
+
+          <p id="backupMessage"></p>
+          <div id="backupCategoryList" class="backup-list">
+            <p class="loading-text">Loading categories...</p>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
